@@ -89,8 +89,10 @@ describe('PubSubService registration', () => {
     );
   });
 
-  it('throws when a topic name has an empty segment, a trailing dot, or is too long', () => {
+  it('throws when a topic name has an empty segment, a trailing dot, uppercase, or is too long', () => {
     expect(() => defineTopic<AnyNameTopic>('')).toThrow(/invalid/i);
+    expect(() => defineTopic<AnyNameTopic>('Orders')).toThrow(/invalid/i);
+    expect(() => defineTopic<AnyNameTopic>('cases.caseUpdated')).toThrow(/invalid/i);
     expect(() => defineTopic<AnyNameTopic>('has space')).toThrow(/invalid/i);
     expect(() => defineTopic<AnyNameTopic>('a..b')).toThrow(/invalid/i);
     expect(() => defineTopic<AnyNameTopic>('orders.')).toThrow(/invalid/i);

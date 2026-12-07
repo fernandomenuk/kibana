@@ -107,6 +107,8 @@ const caseUpdated = defineTopic<CaseUpdatedTopic>('cases.updated');
 
 `defineTopic` requires a type argument and checks the name against it. `Topic` data defaults to `never`, so a name-only topic (`Topic<never, 'orders'>`) cannot be published on. `registerTopic` and `subscribe` also validate the name at runtime.
 
+A topic name is dot-separated lowercase segments of letters, digits, `_` and `-`, each starting with a letter, for example `cases.updated`. Pick it as `<domain>.<event>`, and treat it as permanent: durable events are stored under it, so renaming a topic loses its history.
+
 ### Setup and publication
 
 `CoreSetup.pubsub` exposes `registerTopic` and `subscribe`. Both are setup-only. In the registering plugin's setup:
@@ -159,6 +161,6 @@ Registration and subscription close at the end of setup. Publishing before the b
 
 ## Example and adoption
 
-A working example lives in `examples/pubsub_example`. Start {{kib}} with `yarn start --run-examples` to load it. The example registers `pubsubExample.ping` and two consumers, `echo` and `length`; its shared topic type lives in `@kbn/pubsub-example-topic`. `POST /internal/pubsub_example/publish` publishes an event, and a timer publishes every 30 seconds. See the example's README for request details.
+A working example lives in `examples/pubsub_example`. Start {{kib}} with `yarn start --run-examples` to load it. The example registers `pubsub_example.ping` and two consumers, `echo` and `length`; its shared topic type lives in `@kbn/pubsub-example-topic`. `POST /internal/pubsub_example/publish` publishes an event, and a timer publishes every 30 seconds. See the example's README for request details.
 
 Discuss adoption and required delivery guarantees in `#kibana-event-bus`.

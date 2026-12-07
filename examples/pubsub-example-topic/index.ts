@@ -14,4 +14,4 @@ export interface PingData {
   message: string;
 }
 
-export type PingTopic = Topic<PingData, 'pubsubExample.ping'>;
+export type PingTopic = Topic<PingData, 'pubsub_example.ping'>;

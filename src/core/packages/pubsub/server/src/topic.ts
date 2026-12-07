@@ -15,7 +15,7 @@ declare const topicBrand: unique symbol;
  * A topic name plus the compile-time type of its event data.
  * Creating a topic does not register it. Topic names are unique across Kibana.
  *
- * Share one of these from a types-only package (`Topic<PingData, 'pubsubExample.ping'>`) and pass
+ * Share one of these from a types-only package (`Topic<PingData, 'pubsub_example.ping'>`) and pass
  * it to {@link defineTopic}, so a typo in the name fails to compile. Two plugins that import that
  * package do not reference each other.
  *
@@ -31,10 +31,11 @@ export interface Topic<TData = never, TName extends string = string> {
 const TOPIC_NAME_MAX_LENGTH = 256;
 
 /**
- * Dot-separated segments. Each segment starts with a letter, so `a..b` and a trailing `.` are
- * rejected. Digits, `_` and `-` may follow the first letter of a segment.
+ * Dot-separated lowercase segments. Each segment starts with a letter, so `a..b` and a trailing
+ * `.` are rejected. Digits, `_` and `-` may follow the first letter of a segment. Names are
+ * stored with durable events, so they are lowercase only: `Orders` and `orders` can't coexist.
  */
-const TOPIC_NAME_PATTERN = /^[a-zA-Z][a-zA-Z0-9_-]*(\.[a-zA-Z][a-zA-Z0-9_-]*)*$/;
+const TOPIC_NAME_PATTERN = /^[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*)*$/;
 
 /**
  * Rejects a topic name that {@link defineTopic} would reject. Used when a caller can skip
@@ -45,7 +46,7 @@ const TOPIC_NAME_PATTERN = /^[a-zA-Z][a-zA-Z0-9_-]*(\.[a-zA-Z][a-zA-Z0-9_-]*)*$/
 export const assertTopicName = (name: string): void => {
   if (name.length > TOPIC_NAME_MAX_LENGTH || !TOPIC_NAME_PATTERN.test(name)) {
     throw new Error(
-      `Topic name "${name}" is invalid. Use dot-separated segments of letters, numbers, "_" or "-", each starting with a letter.`
+      `Topic name "${name}" is invalid. Use dot-separated segments of lowercase letters, numbers, "_" or "-", each starting with a letter.`
     );
   }
 };
@@ -58,8 +59,8 @@ export const assertTopicName = (name: string): void => {
  * plugins don't reference each other.
  *
  * ```ts
- * type PingTopic = Topic<PingData, 'pubsubExample.ping'>;
- * defineTopic<PingTopic>('pubsubExample.ping');
+ * type PingTopic = Topic<PingData, 'pubsub_example.ping'>;
+ * defineTopic<PingTopic>('pubsub_example.ping');
  * ```
  *
  * A type argument is required. `Topic` defaults to `never` data, so a name-only topic
